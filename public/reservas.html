@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reservas | Gestión parroquial</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Reservas parroquiales</h1>
+            <p>Solicitud y administración de espacios</p>
+        </header>
+        <p id="reservasAcceso"><a href="/">Volver al inicio para iniciar sesión</a></p>
+        <section id="app" hidden>
+
+            <!-- ================================================
+                 5.1 INFORMACIÓN DE LA SESIÓN
+                 ================================================ -->
+
+            <div class="top">
+
+                <!-- Información del usuario autenticado -->
+                <p id="session"></p>
+
+                <!-- Cerrar sesión -->
+                <button
+                    id="logout"
+                    type="button"
+                >
+                    Salir
+                </button>
+
+            </div>
+
+
+            <!-- ================================================
+                 5.2 FORMULARIO DE SOLICITUD DE RESERVA
+                 ================================================ -->
+
+            <nav aria-label="Módulos">
+                <a href="/">Volver al inicio</a> ·
+                <a href="/cursillos.html">Cursillos y formación</a>
+            </nav>
+
+            <h2>Solicitar un espacio</h2>
+
+            <form id="bookingForm">
+
+                <!-- Selección de espacio parroquial -->
+                <label>
+                    Espacio
+
+                    <select
+                        name="espacioId"
+                        id="espacio"
+                        required
+                    >
+                    </select>
+
+                </label>
+
+
+                <!-- Nombre de la persona que solicita -->
+                <label>
+                    Nombre
+
+                    <input
+                        name="solicitante"
+                        required
+                        maxlength="150"
+                    >
+
+                </label>
+
+
+                <!-- Correo electrónico del solicitante -->
+                <label>
+                    Correo
+
+                    <input
+                        name="correo"
+                        type="email"
+                        required
+                        maxlength="200"
+                    >
+
+                </label>
+
+
+                <!-- Motivo de la reserva -->
+                <label>
+                    Motivo
+
+                    <input
+                        name="motivo"
+                        required
+                        maxlength="300"
+                    >
+
+                </label>
+
+
+                <!-- Fecha y hora de inicio -->
+                <label>
+                    Inicio
+
+                    <input
+                        name="inicio"
+                        type="datetime-local"
+                        required
+                    >
+
+                </label>
+
+
+                <!-- Fecha y hora de finalización -->
+                <label>
+                    Fin
+
+                    <input
+                        name="fin"
+                        type="datetime-local"
+                        required
+                    >
+
+                </label>
+
+
+                <!-- ============================================
+                     BOTONES DEL FORMULARIO
+                     ============================================ -->
+
+                <!-- Consultar disponibilidad sin enviar formulario -->
+                <button
+                    type="button"
+                    id="check"
+                >
+                    Consultar disponibilidad
+                </button>
+
+
+                <!-- Enviar solicitud de reserva -->
+                <button>
+                    Solicitar
+                </button>
+
+            </form>
+
+
+            <!-- ================================================
+                 5.3 LISTADO DE RESERVAS
+                 ================================================ -->
+
+            <h2>Reservas</h2>
+
+
+            <!-- Actualizar información de las reservas -->
+            <button
+                id="refresh"
+                type="button"
+            >
+                Actualizar lista
+            </button>
+
+
+            <!-- Contenedor de tabla para desplazamiento horizontal -->
+            <div class="tablewrap">
+
+                <table>
+
+                    <!-- Encabezado de la tabla -->
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Espacio</th>
+                            <th>Solicitante</th>
+                            <th>Inicio</th>
+                            <th>Fin</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <!-- ========================================
+                         CUERPO DINÁMICO DE LA TABLA
+                         ======================================== -->
+
+                    <!--
+                        Las filas se agregan dinámicamente
+                        desde reservas.page.js con los datos obtenidos
+                        de la API REST.
+                    -->
+
+                    <tbody id="tbody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+        <p id="message" role="status" aria-live="polite">Verificando sesión…</p>
+    </main>
+    <script type="module" src="/reservas.page.js"></script>
+</body>
+</html>

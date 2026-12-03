@@ -1,4 +1,40 @@
+
+# Dependencias
 node_modules/
+
+# Variables de entorno y secretos
 .env
+.env.*
+!.env.example
+
+# Resultados de pruebas
 coverage/
+.nyc_output/
+
+# Logs
 *.log
+logs/
+
+# Archivos temporales
+tmp/
+temp/
+
+# Configuraciones locales del editor
+.vscode/
+.idea/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Respaldos y volcados de base de datos
+*.dump
+*.backup
+*.sql.gz
+
+# Configuración local de Postman
+.postman/
+
+# Documentación interna del módulo de Cursillos
+Requisitos_y_Diseno_BD_Cursillos_Bautismo_2026-12-01.docx
+Requisitos_y_Diseno_BD_Cursillos_Bautismo_2026-12-01.md
