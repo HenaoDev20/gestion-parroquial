@@ -18,11 +18,12 @@ function identificador(valor) {
 export class BautismoService {
     // Las dependencias se inyectarán al componer las rutas. El constructor no
     // abre conexiones ni carga claves: importar el módulo no afecta reservas.
-    constructor(inscripcionesRepository, bautismoRepository, crypto, reloj = () => new Date()) {
+    constructor(inscripcionesRepository, bautismoRepository, crypto, reloj = () => new Date(), confirmaciones = null) {
         this.inscripciones = inscripcionesRepository;
         this.bautismo = bautismoRepository;
         this.crypto = crypto;
         this.reloj = reloj;
+        this.confirmaciones = confirmaciones;
     }
 
     async inscribir(user, body) {
@@ -139,8 +140,9 @@ export class BautismoService {
             throw new AppError('Identificador de inscripción inválido', 400, 'VALIDATION_ERROR');
         }
 
+        let resultado;
         try {
-            return await this.inscripciones.enTransaccion(async client => {
+            resultado = await this.inscripciones.enTransaccion(async client => {
                 // Serializar aprobaciones de la misma solicitud sin cargar datos personales.
                 const actual = await this.bautismo.bloquearInscripcionParaAprobacion(client, parroquiaId, id);
                 if (!actual) throw new AppError('Inscripción no encontrada', 404, 'NOT_FOUND');
@@ -155,8 +157,12 @@ export class BautismoService {
                     throw new AppError('No se pudo aprobar la inscripción. Actualiza la consulta antes de reintentar',
                         409, 'APPROVAL_CONFLICT');
                 }
+                // Registrar una sola confirmación junto con la aprobación nueva.
+                // Las aprobaciones históricas no generan envíos retrospectivos.
+                if (!yaAprobada && this.confirmaciones) {
+                    await this.confirmaciones.registrar(client, parroquiaId, id);
+                }
                 // Ambos estados ya ocupan cupo: no insertar ni contar un cupo nuevo.
-                // WhatsApp se incorporará después; aquí no se anuncia un envío.
                 return {
                     id: aprobada.id, grupoId: aprobada.grupo_id,
                     radicado: aprobada.radicado, estado: aprobada.estado,
@@ -170,6 +176,11 @@ export class BautismoService {
             throw new AppError('No se pudo confirmar la aprobación. Consulta la inscripción antes de reintentar',
                 500, 'ENROLLMENT_APPROVAL_FAILED');
         }
+        // La transacción ya confirmó. El fallo de correo no revierte la aprobación.
+        if (this.confirmaciones) {
+            resultado.correo = await this.confirmaciones.enviarPendiente(parroquiaId, id);
+        }
+        return resultado;
     }
 
     async #registrar(parroquiaId, usuarioId, body, correoContacto) {

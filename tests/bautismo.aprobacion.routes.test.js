@@ -15,6 +15,7 @@ test('ruta de aprobación verifica origen y sesión, confirma transacción y per
     let fila = { id: '9', grupo_id: '7', radicado: 'TEST', estado: 'PENDIENTE_APROBACION' };
     const eventos = [];
     pool.query = async sql => {
+        if (sql.includes('cursillo_notificaciones')) return { rows: [] };
         assert.ok(sql.includes('FROM usuarios WHERE'));
         return { rowCount: 1, rows: [{ id: 3, parroquia_id: 1, rol }] };
     };
@@ -31,6 +32,7 @@ test('ruta de aprobación verifica origen y sesión, confirma transacción y per
                 assert.equal(params[0], 1);
                 return { rows: params[1] === 9 ? [fila] : [] };
             }
+            if (sql.includes('INSERT INTO cursillo_notificaciones')) return { rows: [{ id: '5', estado: 'PENDIENTE' }] };
             assert.ok(sql.includes('UPDATE cursillo_inscripciones'));
             assert.deepEqual(params, [1, 9, 3]);
             if (fallo) throw new Error('SQL privado');

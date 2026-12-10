@@ -4,6 +4,9 @@ import { BautismoService } from './bautismo.service.js';
 import { BautismoRepository } from './bautismo.repository.js';
 import { BautismoCrypto } from './bautismo.crypto.js';
 import { InscripcionesRepository } from '../shared/inscripciones.repository.js';
+import { NotificacionesCursillosRepository } from '../shared/notificaciones.repository.js';
+import { ConfirmacionCursillosEmail } from '../shared/confirmacion.email.js';
+import { ConfirmacionesCursillosService } from '../shared/confirmaciones.service.js';
 import { requireRole } from '../../../shared/auth/session.js';
 import { asyncHandler } from '../../../shared/http/asyncHandler.js';
 import { AppError } from '../../../shared/errors/AppError.js';
@@ -13,7 +16,8 @@ let controller;
 
 // El listado y la aprobación no necesitan cargar claves de cifrado.
 const controllerAdministracion = new BautismoController(
-    new BautismoService(new InscripcionesRepository(), new BautismoRepository(), null)
+    new BautismoService(new InscripcionesRepository(), new BautismoRepository(), null, undefined,
+        new ConfirmacionesCursillosService(new NotificacionesCursillosRepository(), new ConfirmacionCursillosEmail()))
 );
 
 // Este router se monta DESPUÉS de requireAuth en cursillos.routes.js.

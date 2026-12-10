@@ -120,7 +120,8 @@ export class BautismoController {
                 estado: resultado.estado,
                 aprobadoPor: resultado.aprobadoPor,
                 aprobadoEn: resultado.aprobadoEn,
-                yaAprobada: resultado.yaAprobada
+                yaAprobada: resultado.yaAprobada,
+                ...(resultado.correo ? { correo: resultado.correo } : {})
             },
             message: resultado.yaAprobada
                 ? 'La inscripción ya estaba aprobada; se conserva su aprobación original'
