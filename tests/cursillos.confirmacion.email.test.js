@@ -8,6 +8,27 @@ const datos = { correo: 'prueba@example.com', radicado: 'CUR-BAU-2026-00009', cu
 const config = { SMTP_HOST: 'smtp.example.com', SMTP_FROM: 'Parroquia <parroquia@example.com>', SMTP_PORT: '587',
     SMTP_USER: 'usuario-ficticio', SMTP_PASSWORD: 'clave-ficticia' };
 
+test('correo de Primera Comunión identifica su cursillo sin incluir documentos propios de Bautismo', async () => {
+    let mensaje;
+    const servicio = new ConfirmacionCursillosEmail({ configuracion: () => config,
+        crearTransporte: async () => ({ sendMail: async recibido => {
+            mensaje = recibido; return { accepted: [datos.correo], messageId: 'TEST-PC' };
+        } }) });
+    const resultado = await servicio.enviarConfirmacion({ ...datos, cursillo_codigo: 'PRIMERA_COMUNION',
+        cursillo_nombre: 'Primera Comunión', radicado: 'CUR-PC-2026-00009' });
+    assert.equal(resultado.estado, 'ENVIADA');
+    assert.match(mensaje.text, /Primera Comunión ha sido aprobada/);
+    assert.match(mensaje.text, /CUR-PC-2026-00009/);
+    assert.ok(mensaje.text.includes(datos.grupo_nombre));
+    for (const documento of ['Partida de bautismo del niño o niña.',
+        'Registro civil de nacimiento o tarjeta de identidad del niño o niña.',
+        'Partidas de bautismo de los padres.']) {
+        assert.ok(mensaje.text.includes(documento));
+    }
+    assert.match(mensaje.text, /Documentos que debes llevar presencialmente/);
+    assert.doesNotMatch(mensaje.text, /Partida de matrimonio|padrinos/);
+});
+
 test('correo incluye aprobación, grupo y documentos físicos sin datos protegidos ni credenciales', async () => {
     let mensaje; let opciones; let creaciones = 0;
     const servicio = new ConfirmacionCursillosEmail({ configuracion: () => config,

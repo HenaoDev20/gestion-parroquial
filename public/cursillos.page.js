@@ -1,14 +1,8 @@
 import { api } from './api.js';
 import { iniciarCursillos } from './cursillos.js';
-import { iniciarAdministracionCursillos } from './cursillos.admin.js';
-import { iniciarInscripcionesBautismo } from './bautismo.inscripciones.admin.js';
 
 // Esta página no importa app.js: no necesita los controles de reservas.
 const cargarCatalogo = iniciarCursillos(api);
-const cargarInscripciones = iniciarInscripcionesBautismo(api);
-const cargarAdministracion = iniciarAdministracionCursillos(api, {
-    alCambiar: () => Promise.all([cargarCatalogo(), cargarInscripciones()])
-});
 const sesion = document.getElementById('cursillosSesion');
 const acceso = document.getElementById('cursillosAcceso');
 const reintentar = document.getElementById('cursillosSesionReintentar');
@@ -26,14 +20,10 @@ async function verificarSesion() {
         const usuario = await api('/api/auth/me');
         sesion.textContent = `Sesión: ${usuario.nombre || usuario.role} (${usuario.role})`;
         seccion.hidden = false;
-        // Ambas vistas manejan sus errores y estados de carga por separado.
-        // Ocultar el panel no sustituye requireRole en las rutas del servidor.
+        // Las páginas de cada cursillo verifican también sesión y permisos.
         const esAdmin = ['secretaria', 'parroco'].includes(usuario.role);
         administracion.hidden = !esAdmin;
-        await Promise.all([
-            cargarCatalogo(),
-            ...(esAdmin ? [cargarAdministracion(), cargarInscripciones()] : [])
-        ]);
+        await cargarCatalogo();
     } catch (error) {
         sesion.textContent = error.status === 401
             ? 'Inicia sesión desde la pantalla principal para consultar los cursillos.'

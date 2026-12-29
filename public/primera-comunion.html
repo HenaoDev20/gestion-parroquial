@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cursillo de Primera Comunión | Gestión parroquial</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+    <header>
+        <h1>Cursillo de Primera Comunión</h1>
+        <p>Inscripción a la preparación para la Primera Comunión</p>
+    </header>
+    <nav aria-label="Navegación"><p><a href="/">Volver al inicio</a></p></nav>
+    <p id="primeraComunionAccesoMensaje" role="status" aria-live="polite">Consultando el cursillo…</p>
+    <button id="primeraComunionAccesoReintentar" type="button" hidden>Reintentar acceso</button>
+
+    <section id="primeraComunionAccesoCorreo" aria-labelledby="primeraComunionCorreoTitulo">
+        <h2 id="primeraComunionCorreoTitulo" tabindex="-1">Ingresa tu correo para continuar</h2>
+        <p>No necesitas una cuenta ni contraseña. Usaremos este correo para enviarte la confirmación cuando la administración apruebe tu solicitud.</p>
+        <form id="primeraComunionCorreoForm">
+            <fieldset id="primeraComunionCorreoCampos" disabled>
+                <legend>Correo de contacto</legend>
+                <label for="primeraComunionCorreo">Correo electrónico *</label>
+                <input id="primeraComunionCorreo" name="correoContacto" type="email" maxlength="254" autocomplete="email" required>
+                <button type="submit">Continuar al formulario</button>
+            </fieldset>
+        </form>
+        <p>El correo no se verifica en este paso ni permite acceder a la administración o consultar datos privados.</p>
+    </section>
+
+    <section id="primeraComunionFormularioPaso" hidden aria-labelledby="primeraComunionFormularioTitulo">
+        <h2 id="primeraComunionFormularioTitulo" tabindex="-1">1. Completa el formulario</h2>
+        <p id="primeraComunionCorreoActual"></p>
+        <button id="primeraComunionCambiarCorreo" type="button" disabled>Cambiar correo de contacto</button>
+        <p>Este formulario registra la solicitud para el cursillo de preparación; no registra la celebración del sacramento.</p>
+        <p>Registra al menos un padre o madre con sus datos completos. No se solicitan padrinos. Los campos marcados con * son obligatorios.</p>
+        <section aria-labelledby="primeraComunionDocumentosTitulo">
+            <h3 id="primeraComunionDocumentosTitulo">Documentos que debes llevar al curso</h3>
+            <p>Presenta estos documentos presencialmente al asistir al curso. No necesitas subir archivos para completar la solicitud.</p>
+            <ul>
+                <li>Partida de bautismo del niño o niña.</li>
+                <li>Registro civil de nacimiento o tarjeta de identidad del niño o niña.</li>
+                <li>Partidas de bautismo de los padres.</li>
+            </ul>
+        </section>
+        <div id="primeraComunionHerramientasPrueba" hidden>
+            <button id="primeraComunionLlenarPrueba" type="button">Llenar con datos de prueba</button>
+            <p>Reemplaza los datos del formulario por información ficticia diferente. Conserva tu correo de contacto y no envía la solicitud.</p>
+        </div>
+        <!-- Reutiliza la presentación del formulario existente de cursillos. -->
+        <form id="primeraComunionFormulario" class="bautismo-formulario">
+            <fieldset id="primeraComunionFormularioCampos" disabled>
+                <legend>Datos de la solicitud</legend>
+                <fieldset>
+                    <legend>Datos del niño o niña</legend>
+                    <label>Primer nombre *<input name="primerNombreNino" minlength="2" maxlength="40" required></label>
+                    <label>Segundo nombre<input name="segundoNombreNino" minlength="2" maxlength="40"></label>
+                    <label>Primer apellido *<input name="primerApellidoNino" minlength="2" maxlength="40" required></label>
+                    <label>Segundo apellido<input name="segundoApellidoNino" minlength="2" maxlength="40"></label>
+                    <label>Documento de identificación *<input name="documentoNino" pattern="[A-Za-z0-9]{8,12}" minlength="8" maxlength="12" required title="Entre 8 y 12 letras o números, sin puntos ni guiones"></label>
+                    <label>Sexo *<select name="sexoNino" required><option value="">Selecciona</option><option value="M">Masculino</option><option value="F">Femenino</option></select></label>
+                    <label>Fecha de nacimiento *<input name="fechaNacimiento" type="date" min="0001-01-01" required></label>
+                </fieldset>
+                <fieldset>
+                    <legend>Información del Bautismo y contacto</legend>
+                    <label>Parroquia donde recibió el Bautismo *<input name="parroquiaBautismo" maxlength="120" required></label>
+                    <label>Ciudad y departamento del Bautismo *<input name="ciudadDeptoBautismo" maxlength="120" required></label>
+                    <label>Teléfono de contacto *<input name="telefonoContacto" type="tel" inputmode="numeric" pattern="([0-9]{7}|3[0-9]{9})" maxlength="10" required aria-describedby="primeraComunionTelefonoAyuda"></label>
+                    <p id="primeraComunionTelefonoAyuda">Fijo de 7 dígitos o celular colombiano de 10 dígitos que comience por 3, sin espacios ni guiones.</p>
+                </fieldset>
+                <h3>Progenitores</h3>
+                <label><input id="primeraComunionIncluirPadre" type="checkbox"> Registrar padre</label>
+                <fieldset id="primeraComunionDatosPadre" disabled hidden>
+                    <legend>Padre</legend>
+                    <label>Nombre y apellidos completos *<input name="padreNombre" minlength="3" maxlength="120" required></label>
+                    <label>Documento *<input name="padreDocumento" inputmode="numeric" pattern="[0-9]{6,11}" maxlength="11" required title="Entre 6 y 11 dígitos"></label>
+                    <label>Lugar de expedición *<input name="padreExpedicionDocumento" minlength="3" maxlength="80" required></label>
+                </fieldset>
+                <label><input id="primeraComunionIncluirMadre" type="checkbox"> Registrar madre</label>
+                <fieldset id="primeraComunionDatosMadre" disabled hidden>
+                    <legend>Madre</legend>
+                    <label>Nombre y apellidos completos *<input name="madreNombre" minlength="3" maxlength="120" required></label>
+                    <label>Documento *<input name="madreDocumento" inputmode="numeric" pattern="[0-9]{6,11}" maxlength="11" required title="Entre 6 y 11 dígitos"></label>
+                    <label>Lugar de expedición *<input name="madreExpedicionDocumento" minlength="3" maxlength="80" required></label>
+                </fieldset>
+                <p id="primeraComunionFormularioMensaje" role="status" aria-live="polite"></p>
+                <button type="submit">Continuar a grupos</button>
+            </fieldset>
+        </form>
+    </section>
+
+    <section id="primeraComunionGruposPaso" hidden aria-labelledby="primeraComunionGruposTitulo">
+        <h2 id="primeraComunionGruposTitulo" tabindex="-1">2. Elige un grupo</h2>
+        <p>El formulario se conserva mientras permanezcas en esta página. Todavía no se ha registrado una solicitud ni reservado un cupo.</p>
+        <p id="primeraComunionGruposMensaje" role="status" aria-live="polite"></p>
+        <button id="primeraComunionGruposActualizar" type="button" disabled>Actualizar grupos</button>
+        <label for="primeraComunionGrupo">Grupo abierto *</label>
+        <select id="primeraComunionGrupo" disabled><option value="">Selecciona un grupo</option></select>
+        <div id="primeraComunionGrupoDetalle"></div>
+        <p>La capacidad del grupo no representa cupos libres. El servidor comprueba la disponibilidad al registrar la solicitud.</p>
+        <p id="primeraComunionConfirmarMensaje" role="status" aria-live="polite"></p>
+        <button id="primeraComunionConfirmar" type="button" disabled>Registrar solicitud</button>
+        <button id="primeraComunionVolverFormulario" type="button" disabled>Volver al formulario</button>
+    </section>
+
+    <section id="primeraComunionConfirmacion" hidden aria-labelledby="primeraComunionConfirmacionTitulo">
+        <h2 id="primeraComunionConfirmacionTitulo" tabindex="-1">Solicitud registrada</h2>
+        <p>Conserva el radicado para identificar tu solicitud.</p>
+        <p>Radicado: <strong id="primeraComunionRadicado"></strong></p>
+        <p>Estado: <strong id="primeraComunionEstadoInscripcion"></strong></p>
+        <p id="primeraComunionGrupoConfirmado"></p>
+        <p>La solicitud requiere aprobación de la administración. Cuando sea aprobada, se intentará enviar la confirmación al correo de contacto indicado.</p>
+        <section aria-labelledby="primeraComunionDocumentosRecordatorioTitulo">
+            <h3 id="primeraComunionDocumentosRecordatorioTitulo">Recuerda llevar estos documentos al curso</h3>
+            <ul>
+                <li>Partida de bautismo del niño o niña.</li>
+                <li>Registro civil de nacimiento o tarjeta de identidad del niño o niña.</li>
+                <li>Partidas de bautismo de los padres.</li>
+            </ul>
+            <p>La presentación de los documentos es presencial; no se reciben archivos en este formulario.</p>
+        </section>
+        <p><a href="/">Volver al inicio</a></p>
+    </section>
+</main>
+<script type="module" src="/primera-comunion.page.js"></script>
+</body>
+</html>

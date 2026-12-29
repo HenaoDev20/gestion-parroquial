@@ -5,6 +5,7 @@ import { CursillosRepository } from './cursillos.repository.js';
 import { requireAuth, requireRole } from '../../shared/auth/session.js';
 import { asyncHandler } from '../../shared/http/asyncHandler.js';
 import bautismoRouter from './bautismo/bautismo.routes.js';
+import primeraComunionRouter from './primera-comunion/primera-comunion.routes.js';
 
 // ============================================================
 // 1. CREAR EL ROUTER Y CONECTAR LAS CAPAS
@@ -29,6 +30,7 @@ router.use(requireAuth);
 
 // Submódulo específico: hereda la sesión verificada del módulo padre.
 router.use('/bautismo', bautismoRouter);
+router.use('/primera-comunion', primeraComunionRouter);
 
 
 // ============================================================

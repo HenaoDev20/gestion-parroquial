@@ -6,6 +6,7 @@ import reservasRouter from './modules/reservas/reservas.routes.js';
 import authRouter from './modules/auth/auth.routes.js';
 import cursillosRouter from './modules/cursillos/cursillos.routes.js';
 import bautismoPublicRouter from './modules/cursillos/bautismo/bautismo.public.routes.js';
+import {primeraComunionPublicRouter} from './modules/cursillos/primera-comunion/primera-comunion.routes.js';
 import {sameOrigin} from './shared/auth/session.js';
 import {errorHandler} from './shared/errors/errorHandler.js';
 const app=express();app.disable('x-powered-by');app.use(helmet());app.use(express.json({limit:'100kb'}));
@@ -14,6 +15,7 @@ app.get('/api/health',(_req,res)=>res.json({success:true,data:{status:'ok'},mess
 app.use('/api/auth',authRouter);app.use('/api/reservas',reservasRouter);
 app.use('/api/cursillos',cursillosRouter);
 app.use('/api/public/cursillos/bautismo',bautismoPublicRouter);
+app.use('/api/public/cursillos/primera-comunion',primeraComunionPublicRouter);
 app.use(express.static(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../public')));
 app.use((req,res)=>res.status(404).json({success:false,data:null,message:'Ruta no encontrada',errors:[{code:'NOT_FOUND'}]}));
 app.use(errorHandler);
