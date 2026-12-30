@@ -8,6 +8,10 @@ const DOCUMENTOS_PRIMERA_COMUNION = [
     'Registro civil de nacimiento o tarjeta de identidad del niño o niña.',
     'Partidas de bautismo de los padres.'
 ];
+const DOCUMENTOS_CONFIRMACION = [
+    'Partida de bautismo del candidato.',
+    'Partida de confirmación del padrino o madrina.'
+];
 
 const texto = valor => typeof valor === 'string' && valor.trim()
     ? valor.replace(/[\r\n]+/g, ' ').trim() : 'Sin registrar';
@@ -36,7 +40,7 @@ export class ConfirmacionCursillosEmail {
         if (!correoValido(datos?.correo)) {
             return { estado: 'FALLIDA', errorCodigo: 'INVALID_RECIPIENT' };
         }
-        const nombres = { BAUTISMO: 'Bautismo', PRIMERA_COMUNION: 'Primera Comunión' };
+        const nombres = { BAUTISMO: 'Bautismo', PRIMERA_COMUNION: 'Primera Comunión', CONFIRMACION: 'Confirmación' };
         if (!Object.hasOwn(nombres, datos.cursillo_codigo) || typeof datos.radicado !== 'string' || !datos.radicado.trim()) {
             return { estado: 'FALLIDA', errorCodigo: 'INVALID_CONFIRMATION_DATA' };
         }
@@ -73,8 +77,10 @@ export class ConfirmacionCursillosEmail {
                 `Fecha de fin: ${texto(datos.fecha_fin)}`,
                 `Horario: ${texto(datos.hora_inicio)} a ${texto(datos.hora_fin)}`,
                 `Lugar: ${texto(datos.aula)}`,
-                '', 'Documentos que debes llevar presencialmente al curso:',
-                ...(datos.cursillo_codigo === 'BAUTISMO' ? DOCUMENTOS_BAUTISMO : DOCUMENTOS_PRIMERA_COMUNION)
+                '',
+                'Documentos que debes llevar presencialmente al curso:',
+                ...({ BAUTISMO: DOCUMENTOS_BAUTISMO, PRIMERA_COMUNION: DOCUMENTOS_PRIMERA_COMUNION,
+                    CONFIRMACION: DOCUMENTOS_CONFIRMACION }[datos.cursillo_codigo])
                     .map(documento => `- ${documento}`),
                 '', 'Conserva este correo y tu radicado.',
                 'Esta confirmación corresponde al cursillo de preparación; no registra la celebración del sacramento.'

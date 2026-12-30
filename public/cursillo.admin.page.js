@@ -2,12 +2,13 @@ import { api } from './api.js';
 import { iniciarAdministracionCursillos } from './cursillos.admin.js';
 import { iniciarInscripcionesBautismo } from './bautismo.inscripciones.admin.js';
 import { iniciarInscripcionesPrimeraComunion } from './primera-comunion.inscripciones.admin.js';
+import { iniciarInscripcionesConfirmacion } from './confirmacion.inscripciones.admin.js';
 import { iniciarSesionAdministracion } from './cursillo.admin.sesion.js';
 
 const configuraciones = {
     BAUTISMO: iniciarInscripcionesBautismo,
     PRIMERA_COMUNION: iniciarInscripcionesPrimeraComunion,
-    CONFIRMACION: null,
+    CONFIRMACION: iniciarInscripcionesConfirmacion,
     MATRIMONIO: null
 };
 const codigo = document.body.dataset.cursillo;

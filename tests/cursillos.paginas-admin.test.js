@@ -71,7 +71,7 @@ test('HTML separa grupos e inscripciones por cursillo y el inicio enlaza las pá
     for (const [archivo, codigo, propio, ajeno] of [
         ['bautismo.admin.html', 'BAUTISMO', 'bautismoInscripcionesAdmin', 'primeraComunionInscripcionesAdmin'],
         ['primera-comunion.admin.html', 'PRIMERA_COMUNION', 'primeraComunionInscripcionesAdmin', 'bautismoInscripcionesAdmin'],
-        ['confirmacion.admin.html', 'CONFIRMACION', null, 'bautismoInscripcionesAdmin'],
+        ['confirmacion.admin.html', 'CONFIRMACION', 'confirmacionInscripcionesAdmin', 'bautismoInscripcionesAdmin'],
         ['matrimonio.admin.html', 'MATRIMONIO', null, 'primeraComunionInscripcionesAdmin']
     ]) {
         assert.ok(hub.includes(`href="/${archivo}"`));

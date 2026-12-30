@@ -91,7 +91,65 @@
                     </table>
                 </div>
             </div>
-<p>El formulario de inscripción de este cursillo está pendiente de desarrollo. Puedes administrar sus grupos.</p>
+<section id="confirmacionInscripcionesAdmin" aria-labelledby="confirmacionInscripcionesTitulo">
+                <h3 id="confirmacionInscripcionesTitulo">Inscripciones al cursillo de Confirmación</h3>
+                <p>Consulta las solicitudes de Confirmación de tu parroquia y los datos de su formulario.</p>
+                <p id="confirmacionInscripcionesAyuda">Selecciona los filtros y pulsa Consultar inscripciones para actualizar el listado. Se muestran hasta 20 registros por página.</p>
+                <form id="confirmacionInscripcionesFiltros" aria-describedby="confirmacionInscripcionesAyuda">
+                    <fieldset id="confirmacionInscripcionesCampos" disabled>
+                        <legend>Filtros de inscripciones de Confirmación</legend>
+                        <label for="confirmacionInscripcionesGrupo">Grupo de Confirmación</label>
+                        <select id="confirmacionInscripcionesGrupo" name="grupoId">
+                            <option value="">Todos los grupos</option>
+                        </select>
+                        <label for="confirmacionInscripcionesEstado">Estado de inscripción</label>
+                        <select id="confirmacionInscripcionesEstado" name="estado">
+                            <option value="">Todos los estados</option>
+                            <option value="PENDIENTE_APROBACION">Pendiente de aprobación</option>
+                            <option value="EN_REVISION">En revisión</option>
+                            <option value="APROBADA">Aprobada</option>
+                            <option value="RECHAZADA">Rechazada</option>
+                            <option value="CANCELADA">Cancelada</option>
+                        </select>
+                        <button id="confirmacionInscripcionesConsultar" type="submit">Consultar inscripciones</button>
+                    </fieldset>
+                </form>
+                <p id="confirmacionInscripcionesMensaje" role="status" aria-live="polite"></p>
+                <p id="confirmacionInscripcionesAprobacionMensaje" role="status" aria-live="polite"></p>
+                <button id="confirmacionInscripcionesReintentar" type="button" hidden>Reintentar consulta de inscripciones</button>
+                <div id="confirmacionInscripcionesResultados" aria-busy="false">
+                    <div class="tablewrap">
+                        <table id="confirmacionInscripcionesTabla" hidden>
+                            <caption>Inscripciones al cursillo de Confirmación según los filtros seleccionados.</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Radicado</th>
+                                    <th scope="col">Confirmando</th>
+                                    <th scope="col">Grupo</th>
+                                    <th scope="col">Estado de inscripción</th>
+                                    <th scope="col">Correo de contacto</th>
+                                    <th scope="col">Fecha de inscripción</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="confirmacionInscripcionesFilas"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <nav aria-label="Páginas de inscripciones de Confirmación">
+                    <button id="confirmacionInscripcionesAnterior" type="button" disabled>Anterior</button>
+                    <span id="confirmacionInscripcionesPagina">Sin consulta</span>
+                    <button id="confirmacionInscripcionesSiguiente" type="button" disabled>Siguiente</button>
+                </nav>
+                <section id="confirmacionDetalle" hidden aria-labelledby="confirmacionDetalleTitulo" aria-busy="false">
+                    <h3 id="confirmacionDetalleTitulo" tabindex="-1">Detalle de inscripción de Confirmación</h3>
+                    <button id="confirmacionDetalleCerrar" type="button">Cerrar detalle</button>
+                    <p id="confirmacionDetalleMensaje" role="status" aria-live="polite"></p>
+                    <button id="confirmacionDetalleReintentar" type="button" hidden>Reintentar consulta del detalle</button>
+                    <div id="confirmacionDetalleContenido"></div>
+                </section>
+            </section>
         </section>
 </main>
 <script type="module" src="/cursillo.admin.page.js"></script>

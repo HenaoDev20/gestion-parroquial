@@ -8,6 +8,29 @@ const datos = { correo: 'prueba@example.com', radicado: 'CUR-BAU-2026-00009', cu
 const config = { SMTP_HOST: 'smtp.example.com', SMTP_FROM: 'Parroquia <parroquia@example.com>', SMTP_PORT: '587',
     SMTP_USER: 'usuario-ficticio', SMTP_PASSWORD: 'clave-ficticia' };
 
+test('correo de Confirmación usa el destinatario de la inscripción y sus datos de grupo sin documentos de otros cursillos', async () => {
+    let mensaje;
+    const servicio = new ConfirmacionCursillosEmail({ configuracion: () => config,
+        crearTransporte: async () => ({ sendMail: async recibido => {
+            mensaje = recibido; return { accepted: [recibido.to], messageId: 'TEST-CONF' };
+        } }) });
+    assert.deepEqual(await servicio.enviarConfirmacion({ ...datos, correo: 'confirmacion@example.com',
+        cursillo_codigo: 'CONFIRMACION', cursillo_nombre: 'Confirmación', radicado: 'CUR-CONF-2026-00009',
+        numeroDocumento: 'NO-INCLUIR', padrino: { cedula: 'NO-INCLUIR' } }),
+    { estado: 'ENVIADA', mensajeId: 'TEST-CONF' });
+    assert.equal(mensaje.to, 'confirmacion@example.com');
+    assert.match(mensaje.text, /Confirmación ha sido aprobada/);
+    for (const valor of ['CUR-CONF-2026-00009', datos.grupo_nombre, datos.fecha_inicio,
+        datos.fecha_fin, datos.hora_inicio, datos.hora_fin, datos.aula]) {
+        assert.ok(mensaje.text.includes(valor));
+    }
+    assert.match(mensaje.text, /Documentos que debes llevar presencialmente al curso/);
+    assert.ok(mensaje.text.includes('Partida de bautismo del candidato.'));
+    assert.ok(mensaje.text.includes('Partida de confirmación del padrino o madrina.'));
+    assert.doesNotMatch(mensaje.text, /Partida de matrimonio|niño o niña|Partidas de bautismo de los padres/);
+    assert.doesNotMatch(JSON.stringify(mensaje), /NO-INCLUIR|clave-ficticia|usuario-ficticio/);
+});
+
 test('correo de Primera Comunión identifica su cursillo sin incluir documentos propios de Bautismo', async () => {
     let mensaje;
     const servicio = new ConfirmacionCursillosEmail({ configuracion: () => config,
