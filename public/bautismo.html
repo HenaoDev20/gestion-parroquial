@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursillo de Bautismo | Gestión parroquial</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+<header><h1>Cursillo de Bautismo</h1><p>Preparación para padres y padrinos</p></header>
+<nav aria-label="Navegación"><p><a href="/">Volver al inicio</a></p></nav>
+<p id="bautismoSesion" role="status" aria-live="polite">Consultando el cursillo…</p>
+<button id="bautismoSesionReintentar" type="button" hidden>Reintentar acceso</button>
+<section id="bautismoAccesoCorreo" hidden aria-labelledby="bautismoCorreoTitulo">
+<h2 id="bautismoCorreoTitulo" tabindex="-1">Ingresa tu correo para continuar</h2>
+<p>Usaremos este correo como contacto de tu solicitud. No necesitas una cuenta ni contraseña.</p>
+<form id="bautismoCorreoForm">
+<label>Correo de contacto<input id="bautismoCorreo" name="correoContacto" type="email" maxlength="254" autocomplete="email" required></label>
+<button type="submit">Continuar al formulario</button>
+</form>
+<p>El correo no se verifica en este paso y no permite consultar inscripciones ni acceder a la administración.</p>
+</section>
+<section id="bautismoFormularioPaso" hidden aria-labelledby="bautismoFormularioTitulo">
+<h2 id="bautismoFormularioTitulo" tabindex="-1">1. Completa el formulario</h2>
+<p id="bautismoCorreoActual"></p>
+<button id="bautismoCambiarCorreo" type="button">Cambiar correo de contacto</button>
+<p>Este formulario corresponde a la preparación para el bautismo. No registra la celebración del sacramento.</p>
+<p>Registra al menos un progenitor y al menos un padrino o madrina. Los campos marcados con * son obligatorios.</p>
+<section aria-labelledby="bautismoDocumentosTitulo">
+<h3 id="bautismoDocumentosTitulo">Documentos que debes llevar al curso</h3>
+<p>Debes presentar estos documentos presencialmente al asistir al curso. No necesitas subir archivos para completar esta solicitud.</p>
+<ul>
+<li>Partida de matrimonio de los padres o, como alternativa, partidas de bautismo de los padres.</li>
+<li>Registro civil del niño o niña.</li>
+<li>Partida de confirmación de los padrinos.</li>
+</ul>
+</section>
+<div id="bautismoHerramientasPrueba" hidden>
+<button id="bautismoLlenarPrueba" type="button">Llenar con datos de prueba</button>
+<p>Genera datos ficticios diferentes y reemplaza lo escrito en el formulario. No envía ni guarda la inscripción.</p>
+</div>
+<form id="bautismoFormulario" class="bautismo-formulario">
+<fieldset><legend>Datos del niño o niña</legend>
+<label>Nombre completo *<input name="nombreNino" minlength="2" maxlength="100" required></label>
+<label>Registro Civil (NUIP) *<input name="nuip" inputmode="numeric" pattern="[0-9]{10,11}" maxlength="11" required title="Entre 10 y 11 dígitos"></label>
+<label>Sexo *<select name="sexo" required><option value="">Selecciona</option><option value="M">Masculino</option><option value="F">Femenino</option></select></label>
+<label>Fecha de nacimiento *<input name="fechaNacimiento" type="date" min="0001-01-01" required></label>
+</fieldset>
+<h3>Progenitores</h3>
+<div class="bautismo-familiar">
+<label><input id="incluir-padre" type="checkbox"> Registrar padre</label>
+<fieldset id="datos-padre" disabled hidden>
+<legend>Padre</legend>
+<label>Nombre completo *<input name="padreNombre" minlength="2" maxlength="100" required></label>
+<label>Cédula *<input name="padreCedula" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" required title="Entre 6 y 10 dígitos"></label>
+<label>Ciudad de expedición *<input name="padreCiudad" maxlength="80" required></label>
+<label>Celular *<input name="padreCelular" type="tel" inputmode="numeric" pattern="3[0-9]{9}" maxlength="10" required title="10 dígitos, empezando por 3"></label>
+<label>Estado civil *<input name="padreEstadoCivil" maxlength="30" required></label>
+</fieldset>
+</div>
+<div class="bautismo-familiar">
+<label><input id="incluir-madre" type="checkbox"> Registrar madre</label>
+<fieldset id="datos-madre" disabled hidden>
+<legend>Madre</legend>
+<label>Nombre completo *<input name="madreNombre" minlength="2" maxlength="100" required></label>
+<label>Cédula *<input name="madreCedula" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" required title="Entre 6 y 10 dígitos"></label>
+<label>Ciudad de expedición *<input name="madreCiudad" maxlength="80" required></label>
+<label>Celular *<input name="madreCelular" type="tel" inputmode="numeric" pattern="3[0-9]{9}" maxlength="10" required title="10 dígitos, empezando por 3"></label>
+<label>Estado civil *<input name="madreEstadoCivil" maxlength="30" required></label>
+</fieldset>
+</div>
+<h3>Padrinos</h3>
+<div class="bautismo-familiar">
+<label><input id="incluir-padrino" type="checkbox"> Registrar padrino</label>
+<fieldset id="datos-padrino" disabled hidden>
+<legend>Padrino</legend>
+<label>Nombre completo *<input name="padrinoNombre" minlength="2" maxlength="100" required></label>
+<label>Cédula *<input name="padrinoCedula" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" required title="Entre 6 y 10 dígitos"></label>
+
+<label>Estado civil *<input name="padrinoEstadoCivil" maxlength="30" required></label>
+</fieldset>
+</div>
+<div class="bautismo-familiar">
+<label><input id="incluir-madrina" type="checkbox"> Registrar madrina</label>
+<fieldset id="datos-madrina" disabled hidden>
+<legend>Madrina</legend>
+<label>Nombre completo *<input name="madrinaNombre" minlength="2" maxlength="100" required></label>
+<label>Cédula *<input name="madrinaCedula" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" required title="Entre 6 y 10 dígitos"></label>
+
+<label>Estado civil *<input name="madrinaEstadoCivil" maxlength="30" required></label>
+</fieldset>
+</div>
+<p id="bautismoFormularioMensaje" role="status" aria-live="polite"></p>
+<button type="submit">Continuar a grupos</button>
+</form>
+</section>
+<section id="bautismoGruposPaso" hidden aria-labelledby="bautismoGruposTitulo">
+<h2 id="bautismoGruposTitulo" tabindex="-1">2. Elige un grupo</h2>
+<p>El formulario se conserva mientras permanezcas en esta página. Todavía no se ha enviado una inscripción ni reservado un cupo.</p>
+<p id="bautismoGruposMensaje" role="status" aria-live="polite"></p>
+<button id="bautismoGruposActualizar" type="button">Actualizar grupos</button>
+<label for="bautismoGrupo">Grupo abierto</label>
+<select id="bautismoGrupo" disabled><option value="">Selecciona un grupo</option></select>
+<div id="bautismoGrupoDetalle"></div>
+<p>La capacidad mostrada es la del grupo. El servidor comprobará el cupo disponible al confirmar.</p>
+<p id="bautismoConfirmarMensaje" role="status" aria-live="polite"></p>
+<button id="bautismoConfirmar" type="button" disabled>Confirmar inscripción</button>
+<button id="bautismoVolverFormulario" type="button">Volver al formulario</button>
+</section>
+<section id="bautismoConfirmacion" hidden aria-labelledby="bautismoConfirmacionTitulo">
+<h2 id="bautismoConfirmacionTitulo" tabindex="-1">Inscripción registrada</h2>
+<p>Conserva el radicado para identificar tu solicitud.</p>
+<p>Radicado: <strong id="bautismoRadicado"></strong></p>
+<p>Estado: <strong id="bautismoEstadoInscripcion"></strong></p>
+<p id="bautismoGrupoConfirmado"></p>
+<p>Tu solicitud quedó registrada y requiere aprobación de la administración. Este registro no constituye aprobación ni registro del sacramento.</p>
+<section aria-labelledby="bautismoDocumentosRecordatorioTitulo">
+<h3 id="bautismoDocumentosRecordatorioTitulo">Recuerda llevar estos documentos al curso</h3>
+<ul>
+<li>Partida de matrimonio de los padres o, como alternativa, partidas de bautismo de los padres.</li>
+<li>Registro civil del niño o niña.</li>
+<li>Partida de confirmación de los padrinos.</li>
+</ul>
+<p>La presentación de los documentos es presencial; no se reciben archivos en este formulario.</p>
+</section>
+<p><a href="/">Volver al inicio</a></p>
+</section>
+</main>
+<script type="module" src="/bautismo.page.js"></script>
+</body>
+</html>

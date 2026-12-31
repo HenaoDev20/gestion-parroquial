@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cursillo de Matrimonio | Gestión parroquial</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+    <header>
+        <h1>Cursillo de Matrimonio</h1>
+        <p>Inscripción de la pareja a la preparación matrimonial</p>
+    </header>
+    <nav aria-label="Navegación"><p><a href="/">Volver al inicio</a></p></nav>
+    <p id="matrimonioAccesoMensaje" role="status" aria-live="polite">Consultando el cursillo…</p>
+    <noscript><p>Activa JavaScript para completar el formulario de inscripción.</p></noscript>
+    <button id="matrimonioAccesoReintentar" type="button" hidden>Reintentar acceso</button>
+
+    <section id="matrimonioAccesoCorreo" aria-labelledby="matrimonioCorreoTitulo">
+        <h2 id="matrimonioCorreoTitulo" tabindex="-1">Ingresa tu correo para continuar</h2>
+        <p>No necesitas una cuenta ni contraseña. Este correo será el contacto del primer contrayente.</p>
+        <form id="matrimonioCorreoForm">
+            <fieldset id="matrimonioCorreoCampos" disabled>
+                <legend>Correo de contacto</legend>
+                <label for="matrimonioCorreo">Correo electrónico del primer contrayente *</label>
+                <input id="matrimonioCorreo" name="correoContacto" type="email" maxlength="254" autocomplete="email" required>
+                <button type="submit">Continuar al formulario</button>
+            </fieldset>
+        </form>
+        <p>El correo de contacto no concede acceso a la administración ni a datos privados.</p>
+    </section>
+
+    <section id="matrimonioFormularioPaso" hidden aria-labelledby="matrimonioFormularioTitulo">
+        <h2 id="matrimonioFormularioTitulo" tabindex="-1">1. Completa el formulario de la pareja</h2>
+        <p id="matrimonioCorreoActual"></p>
+        <button id="matrimonioCambiarCorreo" type="button" disabled>Cambiar correo de contacto</button>
+        <p>Esta solicitud corresponde al cursillo de preparación; no registra la celebración del matrimonio.</p>
+        <p>Registra exactamente dos contrayentes. Los campos marcados con * son obligatorios. Las cédulas deben ser distintas.</p>
+        <section aria-labelledby="matrimonioDocumentosTitulo">
+            <h3 id="matrimonioDocumentosTitulo">Documentos para el trámite matrimonial</h3>
+            <ul>
+                <li>Partidas de bautismo y confirmación de ambos contrayentes, con fecha reciente.</li>
+                <li>Registros civiles de ambos contrayentes.</li>
+                <li>Fotocopias de las cédulas de ambos contrayentes.</li>
+                <li>Una foto tamaño documento de cada contrayente.</li>
+                <li>Certificado de cursillo prematrimonial.</li>
+                <li>Fotocopias de las cédulas de los testigos del matrimonio (padrinos).</li>
+            </ul>
+            <p>La presentación es presencial; este formulario no recibe archivos. El certificado de cursillo prematrimonial corresponde al trámite de la boda y no se exige para inscribirse a este cursillo.</p>
+            <p>Consulta con la parroquia la vigencia admitida para las partidas y el momento de presentar cada documento.</p>
+        </section>
+        <div id="matrimonioHerramientasPrueba" hidden>
+            <button id="matrimonioLlenarPrueba" type="button">Llenar con datos de prueba</button>
+            <p>Reemplaza los datos de la pareja por información ficticia diferente. Conserva el correo inicial y no envía la solicitud. Revisa que la fecha de boda sea posterior al final del grupo.</p>
+        </div>
+        <form id="matrimonioFormulario" class="bautismo-formulario">
+            <fieldset id="matrimonioFormularioCampos" disabled>
+                <legend>Datos de la solicitud</legend>
+                <fieldset>
+                    <legend>Primer contrayente</legend>
+                    <label>Nombre y apellidos completos *<input name="contrayente1NombreCompleto" type="text" minlength="2" maxlength="100" required></label>
+                    <label>Cédula *<input name="contrayente1Cedula" type="text" inputmode="numeric" pattern="[0-9]{6,10}" minlength="6" maxlength="10" required title="Entre 6 y 10 dígitos, sin puntos ni espacios"></label>
+                    <label>Celular *<input name="contrayente1Celular" type="tel" inputmode="numeric" pattern="3[0-9]{9}" minlength="10" maxlength="10" required title="10 dígitos que comiencen por 3"></label>
+                    <p>Se usará el correo de contacto ingresado al comenzar. Puedes cambiarlo mediante el botón Cambiar correo de contacto.</p>
+                </fieldset>
+                <fieldset>
+                    <legend>Segundo contrayente</legend>
+                    <label>Nombre y apellidos completos *<input name="contrayente2NombreCompleto" type="text" minlength="2" maxlength="100" required></label>
+                    <label>Cédula *<input name="contrayente2Cedula" type="text" inputmode="numeric" pattern="[0-9]{6,10}" minlength="6" maxlength="10" required title="Entre 6 y 10 dígitos, sin puntos ni espacios"></label>
+                    <label>Celular *<input name="contrayente2Celular" type="tel" inputmode="numeric" pattern="3[0-9]{9}" minlength="10" maxlength="10" required title="10 dígitos que comiencen por 3"></label>
+                    <label>Correo electrónico *<input name="contrayente2Correo" type="email" maxlength="254" required></label>
+                </fieldset>
+                <fieldset>
+                    <legend>Datos de la boda</legend>
+                    <label>Fecha probable de boda *<input name="fechaProbableBoda" type="date" min="0001-01-01" max="9999-12-31" required aria-describedby="matrimonioFechaAyuda"></label>
+                    <p id="matrimonioFechaAyuda">La boda debe ser posterior a la fecha final del grupo que selecciones.</p>
+                    <label>Parroquia donde será la boda y municipio *<input name="parroquiaBoda" type="text" minlength="2" maxlength="150" required></label>
+                </fieldset>
+                <p id="matrimonioFormularioMensaje" role="status" aria-live="polite"></p>
+                <button type="submit">Continuar a grupos</button>
+            </fieldset>
+        </form>
+    </section>
+
+    <section id="matrimonioGruposPaso" hidden aria-labelledby="matrimonioGruposTitulo">
+        <h2 id="matrimonioGruposTitulo" tabindex="-1">2. Elige un grupo</h2>
+        <p>Completar el formulario todavía no registra la solicitud ni reserva un cupo. La pareja ocupa un cupo al registrar su solicitud.</p>
+        <p id="matrimonioGruposMensaje" role="status" aria-live="polite"></p>
+        <button id="matrimonioGruposActualizar" type="button" disabled>Actualizar grupos</button>
+        <label for="matrimonioGrupo">Grupo abierto *</label>
+        <select id="matrimonioGrupo" disabled><option value="">Selecciona un grupo</option></select>
+        <div id="matrimonioGrupoDetalle"></div>
+        <p>La capacidad del grupo se mide en parejas y no representa cupos libres. La disponibilidad se comprueba al registrar la solicitud.</p>
+        <p id="matrimonioConfirmarMensaje" role="status" aria-live="polite"></p>
+        <button id="matrimonioConfirmar" type="button" disabled>Registrar solicitud de la pareja</button>
+        <button id="matrimonioVolverFormulario" type="button" disabled>Volver al formulario</button>
+    </section>
+
+    <section id="matrimonioConfirmacion" hidden aria-labelledby="matrimonioConfirmacionTitulo">
+        <h2 id="matrimonioConfirmacionTitulo" tabindex="-1">Solicitud registrada</h2>
+        <p>Conserva el radicado para identificar la solicitud de la pareja.</p>
+        <p>Radicado: <strong id="matrimonioRadicado"></strong></p>
+        <p>Estado: <strong id="matrimonioEstadoInscripcion"></strong></p>
+        <p id="matrimonioGrupoConfirmado"></p>
+        <p>La solicitud requiere aprobación de la administración.</p>
+        <section aria-labelledby="matrimonioDocumentosRecordatorioTitulo">
+            <h3 id="matrimonioDocumentosRecordatorioTitulo">Recuerda los documentos del trámite matrimonial</h3>
+            <ul>
+                <li>Partidas de bautismo y confirmación de ambos contrayentes, con fecha reciente.</li>
+                <li>Registros civiles de ambos contrayentes.</li>
+                <li>Fotocopias de las cédulas de ambos contrayentes.</li>
+                <li>Una foto tamaño documento de cada contrayente.</li>
+                <li>Certificado de cursillo prematrimonial.</li>
+                <li>Fotocopias de las cédulas de los testigos del matrimonio (padrinos).</li>
+            </ul>
+            <p>Consulta con la parroquia cuándo presentar los documentos presencialmente. El certificado no se exige para inscribirse al cursillo.</p>
+        </section>
+        <p><a href="/">Volver al inicio</a></p>
+    </section>
+</main>
+<script type="module" src="/matrimonio.page.js"></script>
+</body>
+</html>

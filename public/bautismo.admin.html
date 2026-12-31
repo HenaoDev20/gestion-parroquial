@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administración de Bautismo | Gestión parroquial</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-cursillo="BAUTISMO">
+<main>
+    <header><h1>Administración de Bautismo</h1><p>Grupos e inscripciones</p></header>
+    <nav aria-label="Navegación principal"><p><a href="/cursillos.html">Volver a cursillos</a> · <a href="/">Volver al inicio</a></p></nav>
+    <p id="cursillosSesion" role="status" aria-live="polite">Verificando sesión…</p>
+    <p id="cursillosAcceso" hidden><a href="/">Volver al inicio para revisar el acceso</a></p>
+    <button id="cursillosSesionReintentar" type="button" hidden>Reintentar verificar sesión</button>
+    <section id="cursillosAdmin" hidden aria-labelledby="cursillosAdminTitulo">
+            <div class="cursillos-encabezado">
+                <h2 id="cursillosAdminTitulo">Grupos de Bautismo</h2>
+                <button id="cursillosAdminActualizar" type="button">Actualizar grupos</button>
+            </div>
+            <p>Consulta los grupos de tu parroquia en todos sus estados, incluidos los de catálogos inactivos.</p>
+            <label for="cursillosAdminCodigo">Cursillo</label>
+            <select id="cursillosAdminCodigo" aria-controls="cursillosAdminTabla">
+                <option value="BAUTISMO">Bautismo</option>
+            </select>
+            <h3 id="cursillosGrupoTitulo">Crear grupo</h3>
+            <p id="cursillosGrupoAyuda">Se creará para el tipo de cursillo seleccionado, con estado BORRADOR. El catálogo debe existir y estar activo. Los campos marcados con * son obligatorios.</p>
+            <form id="cursillosGrupoForm" aria-describedby="cursillosGrupoAyuda">
+                <fieldset id="cursillosGrupoCampos">
+                    <legend id="cursillosGrupoLeyenda">Datos del nuevo grupo</legend>
+                    <label>Nombre *
+                        <input name="nombre" type="text" maxlength="100" required>
+                    </label>
+                    <label>Descripción
+                        <textarea name="descripcion" rows="3"></textarea>
+                    </label>
+                    <label>Fecha de inicio *
+                        <input name="fechaInicio" type="date" min="0001-01-01" max="9999-12-31" required>
+                    </label>
+                    <label>Fecha de fin *
+                        <input name="fechaFin" type="date" min="0001-01-01" max="9999-12-31" required>
+                    </label>
+                    <label>Hora de inicio
+                        <input name="horaInicio" type="time" step="1">
+                    </label>
+                    <label>Hora de fin
+                        <input name="horaFin" type="time" step="1">
+                    </label>
+                    <label>Días de la semana
+                        <input name="diasSemana" type="text" maxlength="70" placeholder="Ej. Sábados">
+                    </label>
+                    <label>Aula o lugar
+                        <input name="aula" type="text" maxlength="100">
+                    </label>
+                    <label>Responsable
+                        <input name="responsableNombre" type="text" maxlength="120">
+                    </label>
+                    <label>Capacidad máxima *
+                        <input name="cupoMaximo" type="number" min="1" max="2147483647" step="1" required>
+                    </label>
+                    <p class="cursillos-formulario-nota">Puedes dejar ambas horas vacías. Si indicas horario, la hora de fin debe ser posterior a la de inicio en la misma jornada.</p>
+                    <button id="cursillosGrupoGuardar" type="submit">Crear grupo en borrador</button>
+                    <button id="cursillosGrupoCancelar" type="button" hidden>Cancelar edición</button>
+                </fieldset>
+            </form>
+            <p id="cursillosGrupoMensaje" role="status" aria-live="polite"></p>
+
+            <h3>Grupos registrados</h3>
+            <p>BORRADOR: en preparación. ABIERTO: visible en la oferta si el catálogo está activo. CERRADO: fuera de la oferta, se puede reabrir. FINALIZADO: conserva el registro y no permite edición ni reapertura. Abrir no garantiza cupos libres.</p>
+            <p id="cursillosAdminEstado" role="status" aria-live="polite"></p>
+            <button id="cursillosAdminReintentar" type="button" hidden>Reintentar consulta administrativa</button>
+            <div id="cursillosAdminResultados" aria-busy="false">
+                <div class="tablewrap">
+                    <table id="cursillosAdminTabla" hidden>
+                        <caption>Grupos del cursillo seleccionado. Capacidad configurada; no representa cupos libres.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Grupo</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Fechas</th>
+                                <th scope="col">Horario</th>
+                                <th scope="col">Lugar</th>
+                                <th scope="col">Responsable</th>
+                                <th scope="col">Capacidad</th>
+                                <th scope="col">Catálogo</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cursillosAdminFilas"></tbody>
+                    </table>
+                </div>
+            </div>
+<p><a href="/bautismo.html">Abrir formulario público de Bautismo</a></p><section id="bautismoInscripcionesAdmin" aria-labelledby="bautismoInscripcionesTitulo">
+                <h3 id="bautismoInscripcionesTitulo">Inscripciones al cursillo de Bautismo</h3>
+                <p>Consulta las solicitudes de Bautismo de tu parroquia. El estado de una inscripción es independiente del estado del grupo.</p>
+                <p id="bautismoInscripcionesAyuda">Selecciona los filtros y pulsa Consultar inscripciones para actualizar el listado. Se muestran hasta 20 registros por página.</p>
+                <form id="bautismoInscripcionesFiltros" aria-describedby="bautismoInscripcionesAyuda">
+                    <fieldset id="bautismoInscripcionesCampos" disabled>
+                        <legend>Filtros de inscripciones de Bautismo</legend>
+                        <label for="bautismoInscripcionesGrupo">Grupo de Bautismo</label>
+                        <select id="bautismoInscripcionesGrupo" name="grupoId">
+                            <option value="">Todos los grupos</option>
+                        </select>
+                        <label for="bautismoInscripcionesEstado">Estado de inscripción</label>
+                        <select id="bautismoInscripcionesEstado" name="estado">
+                            <option value="">Todos los estados</option>
+                            <option value="PENDIENTE_APROBACION">Pendiente de aprobación</option>
+                            <option value="PENDIENTE_DOCUMENTOS">Pendiente de documentos (estado anterior)</option>
+                            <option value="EN_REVISION">En revisión</option>
+                            <option value="APROBADA">Aprobada</option>
+                            <option value="RECHAZADA">Rechazada</option>
+                            <option value="CANCELADA">Cancelada</option>
+                        </select>
+                        <button id="bautismoInscripcionesConsultar" type="submit">Consultar inscripciones</button>
+                    </fieldset>
+                </form>
+                <p id="bautismoInscripcionesMensaje" role="status" aria-live="polite"></p>
+                <p id="bautismoInscripcionesAprobacionMensaje" role="status" aria-live="polite"></p>
+                <button id="bautismoInscripcionesReintentar" type="button" hidden>Reintentar consulta de inscripciones</button>
+                <div id="bautismoInscripcionesResultados" aria-busy="false">
+                    <div class="tablewrap">
+                        <table id="bautismoInscripcionesTabla" hidden>
+                            <caption>Inscripciones al cursillo de Bautismo según los filtros seleccionados.</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Radicado</th>
+                                    <th scope="col">Niño o niña</th>
+                                    <th scope="col">Grupo</th>
+                                    <th scope="col">Estado de inscripción</th>
+                                    <th scope="col">Correo de contacto</th>
+                                    <th scope="col">Fecha de inscripción</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bautismoInscripcionesFilas"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <nav aria-label="Páginas de inscripciones de Bautismo">
+                    <button id="bautismoInscripcionesAnterior" type="button" disabled>Anterior</button>
+                    <span id="bautismoInscripcionesPagina">Sin consulta</span>
+                    <button id="bautismoInscripcionesSiguiente" type="button" disabled>Siguiente</button>
+                </nav>
+                <section id="bautismoDetalle" hidden aria-labelledby="bautismoDetalleTitulo" aria-busy="false">
+                    <h3 id="bautismoDetalleTitulo" tabindex="-1">Detalle de inscripción</h3>
+                    <button id="bautismoDetalleCerrar" type="button">Cerrar detalle</button>
+                    <p id="bautismoDetalleMensaje" role="status" aria-live="polite"></p>
+                    <button id="bautismoDetalleReintentar" type="button" hidden>Reintentar consulta del detalle</button>
+                    <div id="bautismoDetalleContenido"></div>
+                </section>
+            </section>
+        </section>
+</main>
+<script type="module" src="/cursillo.admin.page.js"></script>
+</body>
+</html>

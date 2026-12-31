@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cursillo de Confirmación | Gestión parroquial</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+    <header>
+        <h1>Cursillo de Confirmación</h1>
+        <p>Inscripción a la preparación para la Confirmación</p>
+    </header>
+    <nav aria-label="Navegación"><p><a href="/">Volver al inicio</a></p></nav>
+    <p id="confirmacionAccesoMensaje" role="status" aria-live="polite">Consultando el cursillo…</p>
+    <noscript><p>Activa JavaScript para completar el formulario de inscripción.</p></noscript>
+    <button id="confirmacionAccesoReintentar" type="button" hidden>Reintentar acceso</button>
+
+    <section id="confirmacionAccesoCorreo" aria-labelledby="confirmacionCorreoTitulo">
+        <h2 id="confirmacionCorreoTitulo" tabindex="-1">Ingresa tu correo para continuar</h2>
+        <p>No necesitas una cuenta ni contraseña. Usaremos este correo para enviarte la confirmación cuando la administración apruebe tu solicitud.</p>
+        <form id="confirmacionCorreoForm">
+            <fieldset id="confirmacionCorreoCampos" disabled>
+                <legend>Correo de contacto</legend>
+                <label for="confirmacionCorreo">Correo electrónico *</label>
+                <input id="confirmacionCorreo" name="correoContacto" type="email" maxlength="254" autocomplete="email" required>
+                <button type="submit">Continuar al formulario</button>
+            </fieldset>
+        </form>
+        <p>El correo de contacto no concede acceso a la administración ni a datos privados.</p>
+    </section>
+
+    <section id="confirmacionFormularioPaso" hidden aria-labelledby="confirmacionFormularioTitulo">
+        <h2 id="confirmacionFormularioTitulo" tabindex="-1">1. Completa el formulario</h2>
+        <p id="confirmacionCorreoActual"></p>
+        <button id="confirmacionCambiarCorreo" type="button" disabled>Cambiar correo de contacto</button>
+        <p>Este formulario registra la solicitud para el cursillo de preparación; no registra la celebración del sacramento.</p>
+        <p>Registra un confirmando y un padrino o una madrina. Los campos marcados con * son obligatorios.</p>
+        <section aria-labelledby="confirmacionDocumentosTitulo">
+            <h3 id="confirmacionDocumentosTitulo">Documentos para asistir al curso</h3>
+            <p>Presenta estos documentos presencialmente al asistir al curso. No se reciben archivos en este formulario.</p>
+            <ul>
+                <li>Partida de bautismo del candidato.</li>
+                <li>Partida de confirmación del padrino o madrina.</li>
+            </ul>
+        </section>
+        <div id="confirmacionHerramientasPrueba" hidden>
+            <button id="confirmacionLlenarPrueba" type="button">Llenar con datos de prueba</button>
+            <p>Reemplaza los datos por información ficticia diferente. Conserva tu correo y no envía la solicitud.</p>
+        </div>
+        <form id="confirmacionFormulario" class="bautismo-formulario">
+            <fieldset id="confirmacionFormularioCampos" disabled>
+                <legend>Datos de la solicitud</legend>
+                <fieldset>
+                    <legend>Datos del confirmando</legend>
+                    <label>Nombre y apellidos completos *<input name="nombreConfirmando" type="text" minlength="2" maxlength="100" required></label>
+                    <label>Tipo de documento *<select name="tipoDocumento" required>
+                        <option value="">Selecciona</option>
+                        <option value="TI">Tarjeta de identidad (TI)</option>
+                        <option value="CC">Cédula de ciudadanía (CC)</option>
+                        <option value="NUIP">NUIP</option>
+                    </select></label>
+                    <label>Número de documento *<input name="numeroDocumento" type="text" inputmode="numeric" pattern="[0-9]{7,10}" minlength="7" maxlength="10" required title="Entre 7 y 10 dígitos, sin puntos ni espacios"></label>
+                    <label>Edad al inscribirse *<input name="edadDeclarada" type="number" min="10" max="99" step="1" required></label>
+                    <label>Celular de contacto *<input name="celularContacto" type="tel" inputmode="numeric" pattern="3[0-9]{9}" minlength="10" maxlength="10" required aria-describedby="confirmacionCelularAyuda"></label>
+                    <p id="confirmacionCelularAyuda">Celular colombiano de 10 dígitos que comience por 3, sin espacios ni guiones.</p>
+                </fieldset>
+                <fieldset>
+                    <legend>Información del Bautismo</legend>
+                    <label>Fecha del Bautismo *<input name="fechaBautismo" type="date" min="0001-01-01" max="9999-12-31" required aria-describedby="confirmacionFechaAyuda"></label>
+                    <p id="confirmacionFechaAyuda">La fecha debe ser anterior a hoy.</p>
+                    <label>Parroquia donde recibió el Bautismo *<input name="parroquiaBautismo" type="text" minlength="2" maxlength="150" required></label>
+                </fieldset>
+                <fieldset>
+                    <legend>Padrino o madrina</legend>
+                    <label>Registrar como *<select name="rolPadrino" required>
+                        <option value="">Selecciona</option>
+                        <option value="PADRINO">Padrino</option>
+                        <option value="MADRINA">Madrina</option>
+                    </select></label>
+                    <label>Nombre y apellidos completos *<input name="nombrePadrino" type="text" minlength="2" maxlength="100" required></label>
+                    <label>Cédula *<input name="cedulaPadrino" type="text" inputmode="numeric" pattern="[0-9]{6,10}" minlength="6" maxlength="10" required title="Entre 6 y 10 dígitos, sin puntos ni espacios"></label>
+                    <label>Ciudad de expedición de la cédula *<input name="ciudadExpedicion" type="text" minlength="2" maxlength="100" required></label>
+                </fieldset>
+                <p id="confirmacionFormularioMensaje" role="status" aria-live="polite"></p>
+                <button type="submit">Continuar a grupos</button>
+            </fieldset>
+        </form>
+    </section>
+
+    <section id="confirmacionGruposPaso" hidden aria-labelledby="confirmacionGruposTitulo">
+        <h2 id="confirmacionGruposTitulo" tabindex="-1">2. Elige un grupo</h2>
+        <p>Completar el formulario todavía no registra la solicitud ni reserva un cupo.</p>
+        <p id="confirmacionGruposMensaje" role="status" aria-live="polite"></p>
+        <button id="confirmacionGruposActualizar" type="button" disabled>Actualizar grupos</button>
+        <label for="confirmacionGrupo">Grupo abierto *</label>
+        <select id="confirmacionGrupo" disabled><option value="">Selecciona un grupo</option></select>
+        <div id="confirmacionGrupoDetalle"></div>
+        <p>La capacidad del grupo no representa cupos libres. La disponibilidad se comprueba al registrar la solicitud.</p>
+        <p id="confirmacionConfirmarMensaje" role="status" aria-live="polite"></p>
+        <button id="confirmacionConfirmar" type="button" disabled>Registrar solicitud</button>
+        <button id="confirmacionVolverFormulario" type="button" disabled>Volver al formulario</button>
+    </section>
+
+    <section id="confirmacionConfirmacion" hidden aria-labelledby="confirmacionConfirmacionTitulo">
+        <h2 id="confirmacionConfirmacionTitulo" tabindex="-1">Solicitud registrada</h2>
+        <p>Conserva el radicado para identificar tu solicitud.</p>
+        <p>Radicado: <strong id="confirmacionRadicado"></strong></p>
+        <p>Estado: <strong id="confirmacionEstadoInscripcion"></strong></p>
+        <p id="confirmacionGrupoConfirmado"></p>
+        <p>La solicitud requiere aprobación de la administración. Cuando sea aprobada, se intentará enviar la confirmación al correo de contacto indicado.</p>
+        <section aria-labelledby="confirmacionDocumentosRecordatorioTitulo">
+            <h3 id="confirmacionDocumentosRecordatorioTitulo">Recuerda llevar estos documentos al curso</h3>
+            <ul>
+                <li>Partida de bautismo del candidato.</li>
+                <li>Partida de confirmación del padrino o madrina.</li>
+            </ul>
+            <p>La presentación de los documentos es presencial.</p>
+        </section>
+        <p><a href="/">Volver al inicio</a></p>
+    </section>
+</main>
+<script type="module" src="/confirmacion.page.js"></script>
+</body>
+</html>

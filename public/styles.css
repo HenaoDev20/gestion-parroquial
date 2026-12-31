@@ -9,6 +9,164 @@
     background: #f2f5f9;
 }
 
+.bautismo-formulario { display: block; }
+.bautismo-formulario fieldset {
+    min-width: 0;
+    border: 1px solid #adc0ce;
+    border-radius: 8px;
+    margin: 12px 0;
+    padding: 18px;
+}
+.bautismo-formulario fieldset:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+}
+.bautismo-formulario input, .bautismo-formulario select {
+    min-width: 0;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+.bautismo-familiar > label { display: block; margin-top: 16px; }
+.bautismo-formulario legend { font-weight: 600; }
+#bautismoGrupo { width: 100%; max-width: 460px; margin-top: 8px; }
+
+/* Catálogo y grupos: se conserva la paleta de la aplicación. */
+.cursillos-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#cursilloSelector {
+    width: 100%;
+    max-width: 460px;
+    margin-top: 8px;
+}
+
+#cursillosAdminCodigo {
+    width: 100%;
+    max-width: 460px;
+    margin-top: 8px;
+}
+
+#cursillosAdminTabla caption {
+    text-align: left;
+    padding: 12px 0;
+}
+
+#cursillosAdminTabla th,
+#cursillosAdminTabla td {
+    min-width: 80px;
+    overflow-wrap: anywhere;
+}
+
+#cursillosAdmin :focus-visible {
+    outline: 3px solid #195f8d;
+    outline-offset: 3px;
+}
+
+#cursillosAdmin button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+#cursillosAdminTabla {
+    min-width: 1100px;
+}
+
+#cursillosAdminTabla th,
+#cursillosAdminTabla td:nth-child(3),
+#cursillosAdminTabla td:nth-child(4),
+#cursillosAdminTabla td:nth-child(5),
+#cursillosAdminTabla td:last-child {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+.cursillo-finalizado {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #33485c;
+    background: #e8eef3;
+    white-space: nowrap;
+}
+
+#cursillosGrupoForm {
+    display: block;
+}
+
+#cursillosGrupoCampos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 16px;
+    min-width: 0;
+    border: 1px solid #adc0ce;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+#cursillosGrupoCampos legend {
+    padding: 0 8px;
+    font-weight: 600;
+}
+
+#cursillosGrupoCampos input,
+#cursillosGrupoCampos textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+}
+
+#cursillosGrupoCampos textarea {
+    resize: vertical;
+    padding: 10px;
+    border: 1px solid #adc0ce;
+    border-radius: 6px;
+}
+
+.cursillos-formulario-nota {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.cursillos-grupos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+}
+
+.cursillo-grupo {
+    border: 1px solid #adc0ce;
+    border-radius: 8px;
+    padding: 18px;
+    overflow-wrap: anywhere;
+}
+
+.cursillo-grupo h3 {
+    margin-top: 0;
+    color: #143859;
+}
+
+.cursillos-error {
+    color: #9d2020;
+}
+
+#cursillos button:disabled,
+#cursillos select:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+#cursillos :focus-visible {
+    outline: 3px solid #195f8d;
+    outline-offset: 3px;
+}
+
 
 /* ============================================================
    2. CUERPO DE LA PÁGINA

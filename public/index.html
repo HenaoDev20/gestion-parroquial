@@ -16,7 +16,7 @@
         content="width=device-width, initial-scale=1"
     >
 
-    <title>Reservas parroquiales</title>
+    <title>Gestión parroquial</title>
 
     <!-- Hoja de estilos de la aplicación -->
     <link rel="stylesheet" href="/styles.css">
@@ -36,12 +36,7 @@
              ==================================================== -->
 
         <header>
-
-            <h1>Gestión de Reservas Parroquiales</h1>
-
-            <p>
-                Demostración de arquitectura modular Node.js / Express
-            </p>
+            <h1>Gestión Parroquial</h1>
 
         </header>
 
@@ -50,9 +45,34 @@
              4. SECCIÓN DE INICIO DE SESIÓN
              ==================================================== -->
 
+        <section aria-labelledby="accesoBautismoTitulo">
+            <h2 id="accesoBautismoTitulo">Cursillo de Bautismo</h2>
+            <p>Ingresa tu correo de contacto y completa la inscripción sin crear una cuenta ni usar contraseña.</p>
+            <p><a href="/bautismo.html">Inscribirme al cursillo de Bautismo</a></p>
+        </section>
+
+        <section aria-labelledby="accesoPrimeraComunionTitulo">
+            <h2 id="accesoPrimeraComunionTitulo">Cursillo de Primera Comunión</h2>
+            <p>Ingresa tu correo de contacto y completa la inscripción sin crear una cuenta ni usar contraseña.</p>
+            <p><a href="/primera-comunion.html">Inscribirme al cursillo de Primera Comunión</a></p>
+        </section>
+
+        <section aria-labelledby="accesoConfirmacionTitulo">
+            <h2 id="accesoConfirmacionTitulo">Cursillo de Confirmación</h2>
+            <p>Ingresa tu correo de contacto y completa la inscripción sin crear una cuenta ni usar contraseña.</p>
+            <p><a href="/confirmacion.html">Inscribirme al cursillo de Confirmación</a></p>
+        </section>
+
+        <section aria-labelledby="accesoMatrimonioTitulo">
+            <h2 id="accesoMatrimonioTitulo">Cursillo de Matrimonio</h2>
+            <p>Ingresa el correo del primer contrayente y completa la inscripción de la pareja sin crear una cuenta ni usar contraseña.</p>
+            <p><a href="/matrimonio.html">Inscribirnos al cursillo de Matrimonio</a></p>
+        </section>
+
         <section id="login">
 
-            <h2>Iniciar sesión</h2>
+            <h2>Acceso con cuenta</h2>
+            <p>Secretaría, párroco y usuarios con cuenta conservan su acceso con contraseña.</p>
 
             <form id="loginForm">
 
@@ -123,169 +143,11 @@
             </div>
 
 
-            <!-- ================================================
-                 5.2 FORMULARIO DE SOLICITUD DE RESERVA
-                 ================================================ -->
-
-            <h2>Solicitar un espacio</h2>
-
-            <form id="bookingForm">
-
-                <!-- Selección de espacio parroquial -->
-                <label>
-                    Espacio
-
-                    <select
-                        name="espacioId"
-                        id="espacio"
-                        required
-                    >
-                    </select>
-
-                </label>
-
-
-                <!-- Nombre de la persona que solicita -->
-                <label>
-                    Nombre
-
-                    <input
-                        name="solicitante"
-                        required
-                        maxlength="150"
-                    >
-
-                </label>
-
-
-                <!-- Correo electrónico del solicitante -->
-                <label>
-                    Correo
-
-                    <input
-                        name="correo"
-                        type="email"
-                        required
-                        maxlength="200"
-                    >
-
-                </label>
-
-
-                <!-- Motivo de la reserva -->
-                <label>
-                    Motivo
-
-                    <input
-                        name="motivo"
-                        required
-                        maxlength="300"
-                    >
-
-                </label>
-
-
-                <!-- Fecha y hora de inicio -->
-                <label>
-                    Inicio
-
-                    <input
-                        name="inicio"
-                        type="datetime-local"
-                        required
-                    >
-
-                </label>
-
-
-                <!-- Fecha y hora de finalización -->
-                <label>
-                    Fin
-
-                    <input
-                        name="fin"
-                        type="datetime-local"
-                        required
-                    >
-
-                </label>
-
-
-                <!-- ============================================
-                     BOTONES DEL FORMULARIO
-                     ============================================ -->
-
-                <!-- Consultar disponibilidad sin enviar formulario -->
-                <button
-                    type="button"
-                    id="check"
-                >
-                    Consultar disponibilidad
-                </button>
-
-
-                <!-- Enviar solicitud de reserva -->
-                <button>
-                    Solicitar
-                </button>
-
-            </form>
-
-
-            <!-- ================================================
-                 5.3 LISTADO DE RESERVAS
-                 ================================================ -->
-
-            <h2>Reservas</h2>
-
-
-            <!-- Actualizar información de las reservas -->
-            <button
-                id="refresh"
-                type="button"
-            >
-                Actualizar lista
-            </button>
-
-
-            <!-- Contenedor de tabla para desplazamiento horizontal -->
-            <div class="tablewrap">
-
-                <table>
-
-                    <!-- Encabezado de la tabla -->
-                    <thead>
-
-                        <tr>
-                            <th>ID</th>
-                            <th>Espacio</th>
-                            <th>Solicitante</th>
-                            <th>Inicio</th>
-                            <th>Fin</th>
-                            <th>Estado</th>
-                            <th>Acción</th>
-                        </tr>
-
-                    </thead>
-
-
-                    <!-- ========================================
-                         CUERPO DINÁMICO DE LA TABLA
-                         ======================================== -->
-
-                    <!--
-                        Las filas se agregan dinámicamente
-                        desde app.js con los datos obtenidos
-                        de la API REST.
-                    -->
-
-                    <tbody id="tbody">
-                    </tbody>
-
-                </table>
-
-            </div>
-
+            <h2>Elige un módulo</h2>
+            <nav aria-label="Módulos">
+                <p><a href="/reservas.html">Reservas de espacios</a></p>
+                <p><a href="/cursillos.html">Cursillos y formación</a></p>
+            </nav>
         </section>
 
 
