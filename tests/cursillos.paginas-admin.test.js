@@ -72,7 +72,7 @@ test('HTML separa grupos e inscripciones por cursillo y el inicio enlaza las pá
         ['bautismo.admin.html', 'BAUTISMO', 'bautismoInscripcionesAdmin', 'primeraComunionInscripcionesAdmin'],
         ['primera-comunion.admin.html', 'PRIMERA_COMUNION', 'primeraComunionInscripcionesAdmin', 'bautismoInscripcionesAdmin'],
         ['confirmacion.admin.html', 'CONFIRMACION', 'confirmacionInscripcionesAdmin', 'bautismoInscripcionesAdmin'],
-        ['matrimonio.admin.html', 'MATRIMONIO', null, 'primeraComunionInscripcionesAdmin']
+        ['matrimonio.admin.html', 'MATRIMONIO', 'matrimonioInscripcionesAdmin', 'primeraComunionInscripcionesAdmin']
     ]) {
         assert.ok(hub.includes(`href="/${archivo}"`));
         const html = await readFile(new URL(`../public/${archivo}`, import.meta.url), 'utf8');

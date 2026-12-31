@@ -7,6 +7,7 @@ import { asyncHandler } from '../../shared/http/asyncHandler.js';
 import bautismoRouter from './bautismo/bautismo.routes.js';
 import primeraComunionRouter from './primera-comunion/primera-comunion.routes.js';
 import confirmacionRouter from './confirmacion/confirmacion.routes.js';
+import matrimonioRouter from './matrimonio/matrimonio.routes.js';
 
 // ============================================================
 // 1. CREAR EL ROUTER Y CONECTAR LAS CAPAS
@@ -33,6 +34,7 @@ router.use(requireAuth);
 router.use('/bautismo', bautismoRouter);
 router.use('/primera-comunion', primeraComunionRouter);
 router.use('/confirmacion', confirmacionRouter);
+router.use('/matrimonio', matrimonioRouter);
 
 
 // ============================================================

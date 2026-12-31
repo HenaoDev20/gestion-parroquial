@@ -83,8 +83,25 @@ test('configuración o destinatario inválidos no construyen transporte ni inten
     for (const correo of ['', 'sin-correo', 'uno@example.com,dos@example.com', 'prueba@example.com\r\nBcc: otro@example.com']) {
         assert.equal((await servicio.enviarConfirmacion({ ...datos, correo })).errorCodigo, 'INVALID_RECIPIENT');
     }
-    assert.equal((await servicio.enviarConfirmacion({ ...datos, cursillo_codigo: 'MATRIMONIO' })).errorCodigo,
+    assert.equal((await servicio.enviarConfirmacion({ ...datos, cursillo_codigo: 'DESCONOCIDO' })).errorCodigo,
         'INVALID_CONFIRMATION_DATA');
+});
+
+test('correo matrimonial incluye sus seis requisitos sin exigir el certificado para inscribirse', async () => {
+    let mensaje;
+    const servicio = new ConfirmacionCursillosEmail({ configuracion: () => config,
+        crearTransporte: async () => ({ sendMail: async recibido => {
+            mensaje = recibido; return { accepted: [recibido.to] };
+        } }) });
+    assert.equal((await servicio.enviarConfirmacion({ ...datos, cursillo_codigo: 'MATRIMONIO',
+        cursillo_nombre: 'Matrimonio', radicado: 'CUR-MAT-TEST' })).estado, 'ENVIADA');
+    assert.match(mensaje.text, /Matrimonio ha sido aprobada/);
+    for (const valor of ['fecha reciente', 'Registros civiles', 'Fotocopias de las cédulas de ambos',
+        'Una foto tamaño documento', 'Certificado de cursillo prematrimonial', 'testigos del matrimonio (padrinos)']) {
+        assert.ok(mensaje.text.includes(valor));
+    }
+    assert.match(mensaje.text, /no se exige para inscribirse/);
+    assert.equal(mensaje.text.split('\n').filter(linea => linea.startsWith('- ')).length, 6);
 });
 
 test('rechazo confirmado permite reintento y fallo incierto no simula aceptación', async () => {

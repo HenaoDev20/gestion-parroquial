@@ -12,6 +12,14 @@ const DOCUMENTOS_CONFIRMACION = [
     'Partida de bautismo del candidato.',
     'Partida de confirmación del padrino o madrina.'
 ];
+const DOCUMENTOS_MATRIMONIO = [
+    'Partidas de bautismo y confirmación de ambos contrayentes, con fecha reciente.',
+    'Registros civiles de ambos contrayentes.',
+    'Fotocopias de las cédulas de ambos contrayentes.',
+    'Una foto tamaño documento de cada contrayente.',
+    'Certificado de cursillo prematrimonial.',
+    'Fotocopias de las cédulas de los testigos del matrimonio (padrinos).'
+];
 
 const texto = valor => typeof valor === 'string' && valor.trim()
     ? valor.replace(/[\r\n]+/g, ' ').trim() : 'Sin registrar';
@@ -40,7 +48,7 @@ export class ConfirmacionCursillosEmail {
         if (!correoValido(datos?.correo)) {
             return { estado: 'FALLIDA', errorCodigo: 'INVALID_RECIPIENT' };
         }
-        const nombres = { BAUTISMO: 'Bautismo', PRIMERA_COMUNION: 'Primera Comunión', CONFIRMACION: 'Confirmación' };
+        const nombres = { BAUTISMO: 'Bautismo', PRIMERA_COMUNION: 'Primera Comunión', CONFIRMACION: 'Confirmación', MATRIMONIO: 'Matrimonio' };
         if (!Object.hasOwn(nombres, datos.cursillo_codigo) || typeof datos.radicado !== 'string' || !datos.radicado.trim()) {
             return { estado: 'FALLIDA', errorCodigo: 'INVALID_CONFIRMATION_DATA' };
         }
@@ -78,10 +86,16 @@ export class ConfirmacionCursillosEmail {
                 `Horario: ${texto(datos.hora_inicio)} a ${texto(datos.hora_fin)}`,
                 `Lugar: ${texto(datos.aula)}`,
                 '',
-                'Documentos que debes llevar presencialmente al curso:',
+                datos.cursillo_codigo === 'MATRIMONIO'
+                    ? 'Documentos requeridos para el trámite matrimonial, de presentación presencial:'
+                    : 'Documentos que debes llevar presencialmente al curso:',
                 ...({ BAUTISMO: DOCUMENTOS_BAUTISMO, PRIMERA_COMUNION: DOCUMENTOS_PRIMERA_COMUNION,
-                    CONFIRMACION: DOCUMENTOS_CONFIRMACION }[datos.cursillo_codigo])
+                    CONFIRMACION: DOCUMENTOS_CONFIRMACION, MATRIMONIO: DOCUMENTOS_MATRIMONIO }[datos.cursillo_codigo])
                     .map(documento => `- ${documento}`),
+                ...(datos.cursillo_codigo === 'MATRIMONIO' ? [
+                    'El certificado de cursillo prematrimonial corresponde al trámite de la boda; no se exige para inscribirse a este cursillo.',
+                    'Consulta con la parroquia la vigencia admitida para las partidas y el momento de presentar cada documento.'
+                ] : []),
                 '', 'Conserva este correo y tu radicado.',
                 'Esta confirmación corresponde al cursillo de preparación; no registra la celebración del sacramento.'
             ].join('\n')
